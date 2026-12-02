@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>חיוג – בדרכו</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f2f6f5;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#13201e}
+  .box{text-align:center;padding:24px;display:flex;flex-direction:column;gap:18px;align-items:center}
+  .num{font-size:38px;font-weight:700;letter-spacing:1px;direction:ltr}
+  a.call{display:inline-block;background:#1b7a3d;color:#fff;text-decoration:none;font-size:30px;font-weight:700;padding:22px 60px;border-radius:16px}
+  .hint{color:#566864;font-size:15px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="hint">חיוג מה-CRM</div>
+  <div class="num" id="num">—</div>
+  <a class="call" id="call" href="#">📞 חייג</a>
+  <div class="hint" id="msg">אם החייגן לא נפתח לבד, לחצו על הכפתור</div>
+</div>
+<script>
+(function(){
+  var raw=(location.hash.slice(1)||new URLSearchParams(location.search).get('n')||'');
+  var n=decodeURIComponent(raw).replace(/[^\d+]/g,'').replace(/^\+?972/,'0');
+  var a=document.getElementById('call');
+  if(!/^0\d{8,9}$/.test(n)){document.getElementById('msg').textContent='לא התקבל מספר טלפון תקין';a.style.display='none';return}
+  document.getElementById('num').textContent=n.length===10?n.slice(0,3)+'-'+n.slice(3,6)+'-'+n.slice(6):n;
+  a.href='tel:'+n;
+  try{location.href='tel:'+n}catch(e){}
+})();
+</script>
+</body>
+</html>
